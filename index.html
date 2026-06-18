@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Main Room · Cocktail Lounge & Night Club · City of Orange, NJ</title>
+<meta name="description" content="The Main Room is City of Orange's highest-rated nightlife on Main Street. An intimate, after-dark cocktail lounge and night club at 200 Main St. Call (973) 280-0890 for tonight's hours and bookings." />
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,700&f[]=boska@700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#070509;
+    --ink-2:#0d0a11;
+    --panel:#120c17;
+    --panel-2:#170f1e;
+    --champ:#e7c98c;
+    --champ-soft:#c9ab73;
+    --neon:#e0379a;
+    --neon-2:#b53cff;
+    --violet:#8a3bd6;
+    --text:#efe9f2;
+    --muted:#b3a8bf;
+    --faint:#7e7388;
+    --line:rgba(231,201,140,0.14);
+    --line-soft:rgba(255,255,255,0.07);
+    --serif:'Gambetta',Georgia,serif;
+    --display:'Boska','Gambetta',serif;
+    --body:'Satoshi',system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--neon);color:#fff}
+  :focus-visible{outline:2px solid var(--champ);outline-offset:3px;border-radius:2px}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{
+    font-family:var(--body);
+    font-size:12px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--champ);
+    font-weight:500;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--champ))}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+  .serif{font-family:var(--serif)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(18px,4vw,40px);
+    transition:background .4s ease,padding .4s ease,border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    background:rgba(7,5,9,0.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding-top:13px;padding-bottom:13px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .brand .mark{
+    width:38px;height:38px;border-radius:50%;flex-shrink:0;
+    border:1px solid var(--champ);
+    display:grid;place-items:center;
+    font-family:var(--display);font-size:18px;color:var(--champ);
+    background:radial-gradient(circle at 50% 30%,rgba(224,55,154,0.28),transparent 70%);
+  }
+  .brand .bn{font-family:var(--serif);font-size:19px;letter-spacing:.01em;line-height:1}
+  .brand .bs{display:block;font-family:var(--body);font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--champ-soft);margin-top:3px}
+  nav.links{display:flex;align-items:center;gap:30px}
+  nav.links a{font-size:13.5px;letter-spacing:.04em;color:var(--muted);transition:color .25s;position:relative}
+  nav.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--neon);transition:width .28s ease}
+  nav.links a:hover{color:#fff}
+  nav.links a:hover::after{width:100%}
+  .nav-call{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 20px;border-radius:100px;
+    font-family:var(--body);font-size:13px;font-weight:500;letter-spacing:.03em;color:#fff;
+    background:linear-gradient(120deg,var(--neon),var(--violet));
+    border:1px solid rgba(255,255,255,0.16);
+    box-shadow:0 0 0 0 rgba(224,55,154,0.5);
+    transition:transform .25s,box-shadow .35s;
+    white-space:nowrap;
+  }
+  .nav-call:hover{transform:translateY(-1px);box-shadow:0 8px 30px -10px rgba(224,55,154,0.8)}
+  .nav-call .pdot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
+  .nav-toggle{display:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+  .hero-photo{position:absolute;inset:0;z-index:-3}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-tint{position:absolute;inset:0;z-index:-2;
+    background:
+      linear-gradient(180deg,rgba(7,5,9,0.74) 0%,rgba(7,5,9,0.28) 32%,rgba(7,5,9,0.62) 70%,var(--ink) 100%),
+      radial-gradient(120% 90% at 70% 18%,rgba(181,60,255,0.22),transparent 60%);
+  }
+  /* the cursor-following spotlight */
+  .spotlight{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(
+      260px 260px at var(--mx,50%) var(--my,38%),
+      rgba(255,231,196,0.20),
+      rgba(224,55,154,0.12) 38%,
+      rgba(181,60,255,0.06) 60%,
+      transparent 72%);
+    mix-blend-mode:screen;
+    transition:opacity .6s ease;
+  }
+  .spotlight.amb{
+    background:radial-gradient(360px 360px at 50% 30%,rgba(224,55,154,0.16),rgba(181,60,255,0.05) 55%,transparent 75%);
+    animation:breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+  .hero-inner{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 22px 64px}
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(54px,12.5vw,148px);
+    line-height:.9;letter-spacing:-.02em;
+    margin:18px 0 0;
+    text-wrap:balance;
+  }
+  .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--champ)}
+  .hero-sub{max-width:540px;margin:24px 0 0;font-size:clamp(15px,2.2vw,18px);color:var(--muted)}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
+  .rating{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text)}
+  .stars{color:var(--champ);letter-spacing:2px;font-size:15px}
+  .rating b{font-family:var(--serif);font-size:18px;font-weight:500}
+  .rating span{color:var(--faint);font-size:13px}
+  .pill-status{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 16px;border-radius:100px;
+    border:1px solid var(--line);background:rgba(18,12,23,0.6);
+    font-size:12.5px;letter-spacing:.05em;color:var(--text);
+  }
+  .pill-status .blip{width:8px;height:8px;border-radius:50%;background:var(--champ);
+    box-shadow:0 0 0 0 rgba(231,201,140,0.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,201,140,0.55)}70%{box-shadow:0 0 0 9px rgba(231,201,140,0)}100%{box-shadow:0 0 0 0 rgba(231,201,140,0)}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;gap:11px;
+    padding:15px 28px;border-radius:100px;font-family:var(--body);
+    font-size:14px;font-weight:500;letter-spacing:.03em;
+    transition:transform .25s,box-shadow .35s,background .3s,color .3s;
+  }
+  .btn-primary{color:#fff;background:linear-gradient(120deg,var(--neon),var(--violet));border:1px solid rgba(255,255,255,0.16)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px -12px rgba(181,60,255,0.85)}
+  .btn-ghost{color:var(--text);border:1px solid var(--line);background:rgba(18,12,23,0.4)}
+  .btn-ghost:hover{border-color:var(--champ);color:var(--champ)}
+  .scroll-hint{position:absolute;right:22px;bottom:64px;writing-mode:vertical-rl;
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:14px}
+  .scroll-hint::after{content:"";width:1px;height:46px;background:linear-gradient(var(--champ),transparent)}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative}
+  .sec-pad{padding:clamp(72px,11vw,140px) 0}
+  .sec-head{max-width:680px}
+  .sec-head h2{font-size:clamp(34px,6.2vw,68px);margin:16px 0 0}
+  .sec-head h2 em{font-style:italic;color:var(--champ)}
+  .sec-head p{margin-top:20px;color:var(--muted);font-size:clamp(15px,2vw,17px)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- ATMOSPHERE ---------- */
+  .atmos{background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+  .atmos-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+  .atmos-copy p{color:var(--muted);font-size:16.5px}
+  .atmos-copy p+p{margin-top:18px}
+  .pull{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.25;color:var(--text);margin:0 0 26px}
+  .pull span{color:var(--champ)}
+  .atmos-photo{position:relative}
+  .atmos-photo .frame{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .atmos-photo .frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.1s ease}
+  .atmos-photo .frame:hover img{transform:scale(1.05)}
+  .atmos-photo .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,5,9,0.5))}
+  .atmos-photo .tag{position:absolute;left:18px;bottom:16px;z-index:2;font-size:12px;letter-spacing:.05em;color:var(--text);
+    background:rgba(7,5,9,0.6);border:1px solid var(--line);padding:7px 14px;border-radius:100px;backdrop-filter:blur(6px)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .stat{flex:1;min-width:130px;border:1px solid var(--line-soft);border-radius:8px;padding:20px 18px;background:rgba(18,12,23,0.45)}
+  .stat b{display:block;font-family:var(--serif);font-size:clamp(28px,5vw,40px);color:var(--champ);line-height:1}
+  .stat span{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+
+  /* ---------- EXPERIENCE CARDS ---------- */
+  .exp{background:var(--ink-2)}
+  .exp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,6vw,64px)}
+  .card{
+    position:relative;border-radius:8px;overflow:hidden;min-height:420px;
+    border:1px solid var(--line-soft);display:flex;flex-direction:column;justify-content:flex-end;
+    isolation:isolate;
+  }
+  .card .bg{position:absolute;inset:0;z-index:-2}
+  .card .bg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .card:hover .bg img{transform:scale(1.07)}
+  .card::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(7,5,9,0.1) 0%,rgba(7,5,9,0.35) 45%,rgba(7,5,9,0.92) 100%)}
+  .card .body{padding:26px 24px 28px}
+  .card .ix{font-family:var(--serif);font-size:13px;color:var(--champ);letter-spacing:.1em}
+  .card h3{font-size:25px;margin:10px 0 10px}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .card .edge{position:absolute;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--neon),var(--violet));transition:width .5s ease;z-index:2}
+  .card:hover .edge{width:100%}
+
+  /* ---------- NIGHTS / WHAT TO EXPECT ---------- */
+  .nights{background:linear-gradient(180deg,var(--ink-2),var(--ink))}
+  .nights-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,68px);margin-top:clamp(40px,6vw,64px);align-items:start}
+  .timeline{list-style:none}
+  .tl{position:relative;padding:22px 0 22px 30px;border-left:1px solid var(--line)}
+  .tl:last-child{border-left-color:transparent}
+  .tl::before{content:"";position:absolute;left:-5px;top:28px;width:9px;height:9px;border-radius:50%;
+    background:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .tl .tt{font-family:var(--serif);font-size:21px;color:var(--text)}
+  .tl .tk{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-bottom:6px}
+  .tl p{font-size:14.5px;color:var(--muted);margin-top:6px}
+  .nights-photo{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  .nights-photo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .nights-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 50%,rgba(224,55,154,0.16),rgba(7,5,9,0.7))}
+  .nights-photo .cap{position:absolute;left:20px;bottom:18px;font-family:var(--serif);font-size:20px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,0.6)}
+
+  /* ---------- GALLERY STRIP ---------- */
+  .gallery{background:var(--ink)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(36px,5vw,56px)}
+  .gal{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line-soft);aspect-ratio:1/1}
+  .gal:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter .6s ease;filter:saturate(.92)}
+  .gal:hover img{transform:scale(1.06);filter:saturate(1.1)}
+  .gal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,5,9,0.55))}
+
+  /* ---------- RESERVE / CTA ---------- */
+  .reserve{position:relative;background:var(--ink-2);overflow:hidden;isolation:isolate}
+  .reserve::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(70% 60% at 50% 0%,rgba(181,60,255,0.2),transparent 60%),
+              radial-gradient(50% 50% at 18% 100%,rgba(224,55,154,0.16),transparent 60%)}
+  .reserve-inner{text-align:center;max-width:760px;margin:0 auto}
+  .reserve h2{font-family:var(--display);font-size:clamp(38px,8vw,92px);line-height:.95;margin:18px 0 0}
+  .reserve h2 em{font-family:var(--serif);font-style:italic;color:var(--champ)}
+  .reserve p{margin:22px auto 0;color:var(--muted);max-width:520px;font-size:16.5px}
+  .reserve .callnote{margin-top:14px;font-size:13.5px;color:var(--champ-soft);letter-spacing:.04em}
+  .reserve .big-call{
+    display:inline-flex;align-items:center;gap:14px;margin-top:34px;
+    font-family:var(--serif);font-size:clamp(26px,5vw,40px);color:#fff;
+    padding:14px 30px;border-radius:100px;border:1px solid var(--line);
+    background:rgba(7,5,9,0.4);transition:border-color .3s,box-shadow .4s,transform .3s;
+  }
+  .reserve .big-call:hover{border-color:var(--champ);transform:translateY(-2px);box-shadow:0 18px 50px -18px rgba(181,60,255,0.7)}
+  .reserve .big-call i{width:13px;height:13px;border-radius:50%;background:var(--neon);box-shadow:0 0 14px var(--neon)}
+
+  /* ---------- MAP ---------- */
+  .map-sec{background:var(--ink)}
+  .map-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,5vw,56px);margin-top:clamp(36px,5vw,56px);align-items:stretch}
+  .map-info{display:flex;flex-direction:column;justify-content:center}
+  .map-info .row{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .map-info .row:first-child{padding-top:0}
+  .map-info .k{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-bottom:6px}
+  .map-info .v{font-size:16px;color:var(--text);font-family:var(--serif)}
+  .map-info .v a:hover{color:var(--champ)}
+  .map-frame{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+  .map-frame iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:grayscale(.2)}
+  .map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(181,60,255,0.06),rgba(7,5,9,0.0) 30%,rgba(7,5,9,0.4));mix-blend-mode:multiply}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-2);border-top:1px solid var(--line);padding:clamp(56px,8vw,88px) 0 34px}
+  .foot-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+  .foot-brand .mark{
+    width:50px;height:50px;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;
+    font-family:var(--display);font-size:23px;color:var(--champ);margin-bottom:18px;
+    background:radial-gradient(circle at 50% 30%,rgba(224,55,154,0.25),transparent 70%);
+  }
+  .foot-brand h3{font-family:var(--serif);font-size:26px;margin-bottom:12px}
+  .foot-brand p{color:var(--muted);font-size:14.5px;max-width:320px}
+  .foot-col h4{font-family:var(--body);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--champ);margin-bottom:16px;font-weight:500}
+  .foot-col a,.foot-col p{display:block;color:var(--muted);font-size:14.5px;margin-bottom:11px;transition:color .25s}
+  .foot-col a:hover{color:#fff}
+  .foot-cta{display:inline-flex;align-items:center;gap:9px;margin-top:6px;padding:11px 20px;border-radius:100px;
+    color:#fff;background:linear-gradient(120deg,var(--neon),var(--violet));font-size:13px;font-weight:500}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
+    margin-top:clamp(40px,6vw,64px);padding-top:26px;border-top:1px solid var(--line-soft)}
+  .foot-bottom .legal{font-size:12.5px;color:var(--faint)}
+  .built{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--faint)}
+  .built a{color:var(--champ-soft);transition:color .25s}
+  .built a:hover{color:var(--champ)}
+  .built .dot{width:5px;height:5px;border-radius:50%;background:var(--neon)}
+
+  /* ---------- MOBILE CALL FAB ---------- */
+  .fab{
+    position:fixed;right:16px;bottom:16px;z-index:70;display:none;
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(120deg,var(--neon),var(--violet));
+    align-items:center;justify-content:center;color:#fff;
+    box-shadow:0 12px 34px -8px rgba(181,60,255,0.8);border:1px solid rgba(255,255,255,0.2);
+  }
+  .fab svg{width:23px;height:23px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1000px){
+    .atmos-grid,.nights-wrap,.map-grid{grid-template-columns:1fr}
+    .exp-cards{grid-template-columns:1fr 1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .nights-photo{order:-1}
+  }
+  @media(max-width:760px){
+    nav.links{display:none}
+    .nav-toggle{display:inline-flex}
+    .nav-call .num{display:none}
+    .nav-call{padding:11px;width:46px;height:46px;justify-content:center}
+    .gal-grid{grid-template-columns:1fr 1fr}
+    .gal:nth-child(1){grid-row:auto;aspect-ratio:1/1}
+    .exp-cards{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .fab{display:flex}
+    .scroll-hint{display:none}
+    .hero-inner{padding-bottom:48px}
+  }
+  @media(max-width:430px){
+    .card{min-height:360px}
+    .stat{min-width:46%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="The Main Room, home">
+    <span class="mark" aria-hidden="true">M</span>
+    <span>
+      <span class="bn">The Main Room</span>
+      <span class="bs">Orange · NJ</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="#atmosphere">The Room</a>
+    <a href="#experience">Experience</a>
+    <a href="#nights">Your Night</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="nav-call" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
+    <span class="pdot" aria-hidden="true"></span>
+    <span class="num">(973) 280-0890</span>
+  </a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-label="Welcome to The Main Room">
+    <div class="hero-photo" aria-hidden="true">
+      <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=1900"
+           alt="" loading="eager" />
+    </div>
+    <div class="hero-tint" aria-hidden="true"></div>
+    <div class="spotlight" id="spot" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <span class="eyebrow">Cocktail Lounge &amp; Night Club</span>
+      <h1>The Main<br><em>Room</em></h1>
+      <p class="hero-sub">An intimate after dark room on Main Street. Low light, real cocktails, and the kind of night the block remembers. The highest rated nightlife on the strip.</p>
+
+      <div class="hero-meta">
+        <span class="rating">
+          <span class="stars" aria-hidden="true">★★★★½</span>
+          <b>4.5</b>
+          <span>· 59 Google reviews</span>
+        </span>
+        <span class="pill-status"><span class="blip" aria-hidden="true"></span> Call ahead for tonight</span>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:+19732800890">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          Reserve by phone
+        </a>
+        <a class="btn btn-ghost" href="#experience">See the experience</a>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true">Step inside</span>
+  </section>
+
+  <!-- ATMOSPHERE -->
+  <section class="atmos sec-pad" id="atmosphere">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The Room</span>
+        <h2>Built for the <em>after hours.</em></h2>
+      </div>
+      <div class="atmos-grid">
+        <div class="atmos-copy reveal">
+          <p class="pull">Candlelight, a proper pour, and a room that knows how to <span>hold a night.</span></p>
+          <p>The Main Room sits right at 200 Main Street, the warmest light on a block that goes quiet after dark. Inside it is all low amber glow, deep seating, and a bar that takes its cocktails seriously. People come for one drink and stay for three.</p>
+          <p>It is the rare Orange room that feels like somewhere. Close enough to walk to, dressed up enough to feel like an occasion. Whether it is a date, a small celebration, or the start of a longer night out, this is where the strip comes alive.</p>
+          <div class="stats">
+            <div class="stat"><b>4.5</b><span>Google rating</span></div>
+            <div class="stat"><b>59</b><span>Local reviews</span></div>
+            <div class="stat"><b>#1</b><span>Nightlife on the block</span></div>
+          </div>
+        </div>
+        <div class="atmos-photo reveal">
+          <div class="frame">
+            <img src="https://images.pexels.com/photos/2796105/pexels-photo-2796105.jpeg?auto=compress&cs=tinysrgb&w=1100"
+                 alt="A candlelit back bar at The Main Room with bottles glowing under warm string lights in a dim, intimate lounge." loading="lazy" />
+          </div>
+          <span class="tag">Low light. Real pours.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp sec-pad" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The Experience</span>
+        <h2>Three reasons the <em>night lands here.</em></h2>
+        <p>A cocktail program with intent, a room tuned for music and conversation, and the easy energy of the only late room worth staying in on Main Street.</p>
+      </div>
+      <div class="exp-cards">
+        <article class="card reveal">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="bg" aria-hidden="true"><img src="https://images.pexels.com/photos/616836/pexels-photo-616836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" /></div>
+          <div class="body">
+            <span class="ix">01</span>
+            <h3>The cocktails</h3>
+            <p>Classics poured the right way and a rotating short list built around the season. Tell the bar what you like and let them build it from there.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="bg" aria-hidden="true"><img src="https://images.pexels.com/photos/2741454/pexels-photo-2741454.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" /></div>
+          <div class="body">
+            <span class="ix">02</span>
+            <h3>The sound</h3>
+            <p>Live sets and a DJ booth that reads the room. Loud enough to move to, low enough to still hear the person across the table.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <span class="edge" aria-hidden="true"></span>
+          <div class="bg" aria-hidden="true"><img src="https://images.pexels.com/photos/1267257/pexels-photo-1267257.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy" /></div>
+          <div class="body">
+            <span class="ix">03</span>
+            <h3>The room</h3>
+            <p>Tucked, warm, and made for a crowd that knows each other by closing time. Reserve a table for the group or pull up a seat at the bar.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NIGHTS -->
+  <section class="nights sec-pad" id="nights">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Your Night</span>
+        <h2>How an evening <em>unfolds.</em></h2>
+        <p>Hours shift with the night, so call ahead for tonight. Here is the rhythm a typical lounge evening tends to follow.</p>
+      </div>
+      <div class="nights-wrap">
+        <ol class="timeline reveal" aria-label="The shape of a typical evening">
+          <li class="tl">
+            <div class="tk">Early evening</div>
+            <div class="tt">The slow pour</div>
+            <p>The room opens soft and unhurried. The best window for a quiet drink, a first date, or a seat at the bar while the night fills in.</p>
+          </li>
+          <li class="tl">
+            <div class="tk">Mid evening</div>
+            <div class="tt">The room fills</div>
+            <p>Tables turn over, the music finds its level, and the lounge settles into its stride. A good time to have a table already held.</p>
+          </li>
+          <li class="tl">
+            <div class="tk">Late</div>
+            <div class="tt">The main event</div>
+            <p>This is the room at full glow. Live sound or the DJ on, the floor moving, and the only late door worth staying behind on the block.</p>
+          </li>
+        </ol>
+        <figure class="nights-photo reveal">
+          <img src="https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=1100"
+               alt="A crowd raises hands toward a stage washed in red light during a late live set." loading="lazy" />
+          <figcaption class="cap">When the room finds its glow.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery sec-pad" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Inside</span>
+        <h2>A look at the <em>light.</em></h2>
+      </div>
+      <div class="gal-grid">
+        <figure class="gal reveal"><img src="https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A backlit wall of liquor bottles glowing in jewel tones behind the bar." loading="lazy" /></figure>
+        <figure class="gal reveal"><img src="https://images.pexels.com/photos/1170599/pexels-photo-1170599.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A garnished cocktail with pink peppercorns on a moody bar top." loading="lazy" /></figure>
+        <figure class="gal reveal"><img src="https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A night club crowd lit in violet and magenta with sparks above the stage." loading="lazy" /></figure>
+        <figure class="gal reveal"><img src="https://images.pexels.com/photos/1304473/pexels-photo-1304473.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A group toasting small celebratory drinks together at the bar." loading="lazy" /></figure>
+        <figure class="gal reveal"><img src="https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg?auto=compress&cs=tinysrgb&w=700" alt="A bartender finishing a drink under warm low light." loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="reserve sec-pad" id="reserve">
+    <div class="wrap">
+      <div class="reserve-inner reveal">
+        <span class="eyebrow">Reservations</span>
+        <h2>Hold the <em>night.</em></h2>
+        <p>Tables, bottle service, and group bookings are all handled by phone. Tell us the night and the size of your party and we will set the room.</p>
+        <a class="big-call" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
+          <i aria-hidden="true"></i> (973) 280-0890
+        </a>
+        <p class="callnote">Call for tonight's hours and bookings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT / MAP -->
+  <section class="map-sec sec-pad" id="visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Visit</span>
+        <h2>Find the <em>warmest door</em> on Main.</h2>
+      </div>
+      <div class="map-grid">
+        <div class="map-info reveal">
+          <div class="row">
+            <div class="k">Address</div>
+            <div class="v"><a href="https://www.google.com/maps?q=200+Main+St,+City+of+Orange,+NJ+07050" target="_blank" rel="noopener">200 Main St<br>City of Orange, NJ 07050</a></div>
+          </div>
+          <div class="row">
+            <div class="k">Reservations</div>
+            <div class="v"><a href="tel:+19732800890">(973) 280-0890</a></div>
+          </div>
+          <div class="row">
+            <div class="k">Hours</div>
+            <div class="v" style="font-size:15px;line-height:1.5">Call ahead for tonight's<br>hours and bookings.</div>
+          </div>
+        </div>
+        <div class="map-frame reveal">
+          <iframe
+            title="The Main Room location map, 200 Main St, City of Orange, NJ 07050"
+            src="https://www.google.com/maps?q=200+Main+St,+City+of+Orange,+NJ+07050&z=16&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="mark" aria-hidden="true">M</span>
+        <h3>The Main Room</h3>
+        <p>The after dark room on Main Street. Cocktails, music, and the highest rated nightlife on the block.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#atmosphere">The Room</a>
+        <a href="#experience">Experience</a>
+        <a href="#nights">Your Night</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Find us</h4>
+        <p>200 Main St<br>City of Orange, NJ 07050</p>
+        <p><a href="tel:+19732800890">(973) 280-0890</a></p>
+        <p>Call ahead for tonight's hours.</p>
+        <a class="foot-cta" href="tel:+19732800890">
+          <span class="pdot" style="width:7px;height:7px;border-radius:50%;background:#fff" aria-hidden="true"></span>
+          Reserve by phone
+        </a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="legal">© <span id="yr">2026</span> The Main Room · City of Orange, NJ. All rights reserved.</span>
+      <span class="built">
+        <span class="dot" aria-hidden="true"></span>
+        Built by <a href="https://bysemaj.com" target="_blank" rel="noopener">bysemaj.com</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* nav scrolled state */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 40); };
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* cursor-following spotlight over the hero */
+  (function(){
+    var hero = document.getElementById('hero');
+    var spot = document.getElementById('spot');
+    var isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if(isTouch){ spot.classList.add('amb'); return; }
+    var tx=50, ty=38, cx=50, cy=38, raf=null;
+    function move(e){
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 100;
+      ty = ((e.clientY - r.top) / r.height) * 100;
+      if(!raf) raf = requestAnimationFrame(tick);
+    }
+    function tick(){
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      spot.style.setProperty('--mx', cx.toFixed(2) + '%');
+      spot.style.setProperty('--my', cy.toFixed(2) + '%');
+      if(Math.abs(tx-cx) > 0.1 || Math.abs(ty-cy) > 0.1){ raf = requestAnimationFrame(tick); }
+      else { raf = null; }
+    }
+    hero.addEventListener('mousemove', move, {passive:true});
+    hero.addEventListener('mouseleave', function(){
+      spot.style.opacity = '0.55';
+    });
+    hero.addEventListener('mouseenter', function(){
+      spot.style.opacity = '1';
+    });
+  })();
+
+  /* scroll reveal */
+  (function(){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.16, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i,3) * 0.06) + 's';
+      io.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
