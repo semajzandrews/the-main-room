@@ -258,6 +258,7 @@
   }
   .reserve .big-call:hover{border-color:var(--champ);transform:translateY(-2px);box-shadow:0 18px 50px -18px rgba(181,60,255,0.7)}
   .reserve .big-call i{width:13px;height:13px;border-radius:50%;background:var(--neon);box-shadow:0 0 14px var(--neon)}
+  .reserve-alt{display:flex;justify-content:center;margin-top:20px}
 
   /* ---------- MAP ---------- */
   .map-sec{background:var(--ink)}
@@ -288,6 +289,8 @@
   .foot-col a:hover{color:#fff}
   .foot-cta{display:inline-flex;align-items:center;gap:9px;margin-top:6px;padding:11px 20px;border-radius:100px;
     color:#fff;background:linear-gradient(120deg,var(--neon),var(--violet));font-size:13px;font-weight:500}
+  .foot-col a.foot-cta-text{margin-left:8px;color:var(--text);background:none;border:1px solid var(--line)}
+  .foot-col a.foot-cta-text:hover{border-color:var(--champ);color:var(--champ)}
   .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
     margin-top:clamp(40px,6vw,64px);padding-top:26px;border-top:1px solid var(--line-soft)}
   .foot-bottom .legal{font-size:12.5px;color:var(--faint)}
@@ -296,15 +299,49 @@
   .built a:hover{color:var(--champ)}
   .built .dot{width:5px;height:5px;border-radius:50%;background:var(--neon)}
 
+  /* ---------- CALL OR TEXT CHOOSER ----------
+     Root is .cot, never .wrap — .wrap is the page container above and a
+     styled class of that name inherits its max-width and throws the popover
+     off the right edge. Panel is tuned for this room's dark champagne/neon
+     surface: an unlit --panel plate, champagne hairline, neon on hover. */
+  .cot{position:relative;display:inline-flex}
+  .cot__trigger{cursor:pointer;font-family:inherit;font-size:inherit}
+  .cot__menu{
+    position:absolute;top:calc(100% + 12px);right:0;z-index:80;
+    width:max-content;min-width:252px;
+    background:linear-gradient(160deg,var(--panel-2),var(--ink-2));
+    border:1px solid var(--line);border-radius:16px;padding:7px;
+    box-shadow:0 30px 60px -22px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.03) inset;
+    display:grid;gap:3px;
+    opacity:0;transform:translateY(-8px);pointer-events:none;
+    transition:opacity .26s ease,transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .cot__menu[data-open="true"]{opacity:1;transform:none;pointer-events:auto}
+  .cot__menu a{
+    display:grid;grid-template-columns:auto 1fr;align-items:center;gap:13px;
+    padding:12px 13px;border-radius:11px;color:var(--text);
+    border-left:2px solid transparent;transition:background .26s,border-color .26s,color .26s;
+  }
+  .cot__menu a:hover{background:rgba(224,55,154,0.14);border-left-color:var(--neon);color:#fff}
+  .cot__menu svg{width:19px;height:19px;color:var(--champ)}
+  .cot__menu strong{
+    display:block;font-family:var(--body);font-weight:500;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  }
+  .cot__menu em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+  .cot--left .cot__menu{right:auto;left:0}
+  .cot--up .cot__menu{top:auto;bottom:calc(100% + 12px)}
+
   /* ---------- MOBILE CALL FAB ---------- */
   .fab{
-    position:fixed;right:16px;bottom:16px;z-index:70;display:none;
+    display:none;
     width:56px;height:56px;border-radius:50%;
     background:linear-gradient(120deg,var(--neon),var(--violet));
     align-items:center;justify-content:center;color:#fff;
     box-shadow:0 12px 34px -8px rgba(181,60,255,0.8);border:1px solid rgba(255,255,255,0.2);
   }
   .fab svg{width:23px;height:23px}
+  .cot--float{display:none}
 
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:1000px){
@@ -322,6 +359,8 @@
     .gal:nth-child(1){grid-row:auto;aspect-ratio:1/1}
     .exp-cards{grid-template-columns:1fr}
     .foot-top{grid-template-columns:1fr}
+    .cot--float{display:block;position:fixed;right:16px;bottom:16px;z-index:70}
+    .cot--float .cot__menu{min-width:min(78vw,272px)}
     .fab{display:flex}
     .scroll-hint{display:none}
     .hero-inner{padding-bottom:48px}
@@ -354,10 +393,22 @@
     <a href="#gallery">Gallery</a>
     <a href="#visit">Visit</a>
   </nav>
-  <a class="nav-call" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
-    <span class="pdot" aria-hidden="true"></span>
-    <span class="num">(973) 280-0890</span>
-  </a>
+  <div class="cot" data-cot>
+    <button type="button" class="nav-call cot__trigger" data-cot-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Call or text The Main Room at (973) 280-0890">
+      <span class="pdot" aria-hidden="true"></span>
+      <span class="num">(973) 280-0890</span>
+    </button>
+    <div class="cot__menu" data-cot-menu data-open="false" role="menu">
+      <a href="tel:+19732800890" role="menuitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        <span><strong>Call the room</strong><em>Tonight's hours and bookings</em></span>
+      </a>
+      <a href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20I%27d%20like%20to%20reserve%20a%20table.%20What%20nights%20are%20open%20this%20week%3F" role="menuitem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span><strong>Text for a table</strong><em>Name the night and your party size</em></span>
+      </a>
+    </div>
+  </div>
 </header>
 
 <main id="top">
@@ -389,6 +440,10 @@
         <a class="btn btn-primary" href="tel:+19732800890">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
           Reserve by phone
+        </a>
+        <a class="btn btn-ghost" href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20I%20want%20a%20table%20for%20tonight.%20How%20many%20can%20you%20seat%3F">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Text instead
         </a>
         <a class="btn btn-ghost" href="#experience">See the experience</a>
       </div>
@@ -527,7 +582,13 @@
         <a class="big-call" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
           <i aria-hidden="true"></i> (973) 280-0890
         </a>
-        <p class="callnote">Call for tonight's hours and bookings.</p>
+        <div class="reserve-alt">
+          <a class="btn btn-ghost" href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20I%27m%20planning%20a%20private%20event.%20Can%20you%20send%20bottle%20service%20and%20party%20packages%3F">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Text about a private event
+          </a>
+        </div>
+        <p class="callnote">Call or text for tonight's hours, bookings and private events.</p>
       </div>
     </div>
   </section>
@@ -547,7 +608,7 @@
           </div>
           <div class="row">
             <div class="k">Reservations</div>
-            <div class="v"><a href="tel:+19732800890">(973) 280-0890</a></div>
+            <div class="v"><a href="tel:+19732800890">(973) 280-0890</a><br><a href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20what%20time%20are%20you%20open%20tonight%20and%20can%20I%20hold%20a%20table%3F" style="font-size:14px;color:var(--champ-soft)">Rather text? Tap here</a></div>
           </div>
           <div class="row">
             <div class="k">Hours</div>
@@ -591,6 +652,10 @@
           <span class="pdot" style="width:7px;height:7px;border-radius:50%;background:#fff" aria-hidden="true"></span>
           Reserve by phone
         </a>
+        <a class="foot-cta foot-cta-text" href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20I%27d%20like%20to%20hold%20the%20room%20for%20a%20birthday.%20What%27s%20the%20group%20minimum%3F">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Text about a booking
+        </a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -603,12 +668,50 @@
   </div>
 </footer>
 
-<a class="fab" href="tel:+19732800890" aria-label="Call The Main Room at (973) 280-0890">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-</a>
+<div class="cot cot--up cot--float" data-cot>
+  <button type="button" class="fab cot__trigger" data-cot-trigger aria-expanded="false" aria-haspopup="menu" aria-label="Call or text The Main Room at (973) 280-0890">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+  </button>
+  <div class="cot__menu" data-cot-menu data-open="false" role="menu">
+    <a href="tel:+19732800890" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      <span><strong>Call (973) 280-0890</strong><em>Straight to the room</em></span>
+    </a>
+    <a href="sms:+19732800890?&amp;body=Hi%20Main%20Room%2C%20is%20there%20a%20table%20open%20tonight%3F" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span><strong>Text the room</strong><em>Tables, bottles, private events</em></span>
+    </a>
+  </div>
+</div>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* call-or-text choosers */
+  (function(){
+    var groups = [].slice.call(document.querySelectorAll('[data-cot]'));
+    function closeAll(except){
+      groups.forEach(function(g){
+        if(g === except) return;
+        g.querySelector('[data-cot-menu]').setAttribute('data-open','false');
+        g.querySelector('[data-cot-trigger]').setAttribute('aria-expanded','false');
+      });
+    }
+    groups.forEach(function(g){
+      var trigger = g.querySelector('[data-cot-trigger]');
+      var menu = g.querySelector('[data-cot-menu]');
+      trigger.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = menu.getAttribute('data-open') === 'true';
+        closeAll(g);
+        menu.setAttribute('data-open', open ? 'false' : 'true');
+        trigger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+      menu.addEventListener('click', function(){ closeAll(); });
+    });
+    document.addEventListener('click', function(){ closeAll(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAll(); });
+  })();
 
   /* nav scrolled state */
   var nav = document.getElementById('nav');
